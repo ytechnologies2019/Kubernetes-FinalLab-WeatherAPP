@@ -1,47 +1,47 @@
 🌤️ Kubernetes Final Lab — Weather App
 How to Run
-
-Clone the repository
-
+1. Clone the Repository
 git clone https://github.com/ytechnologies2019/Kubernetes-FinalLab-WeatherAPP.git
 
+2. Pull the Python Image
 
-Pull the Python image
+Image Name:
 
-Image Name : python:latest
+python:latest
 
+docker pull python:latest
 
-Run the Python container with Sleep Infinity
+3. Run the Python Container with Sleep Infinity
+docker run -d --name weather-app -p 5000:5000 python:latest sleep infinity
 
+4. Copy the Application into the Container
 
-Copy the application into the container
+Application Directory:
 
 Kubernetes-FinalLab-WeatherAPP
 
+docker cp Kubernetes-FinalLab-WeatherAPP weather-app:/Kubernetes-FinalLab-WeatherAPP
 
-Login to the container
+5. Login to the Container
+docker exec -it weather-app bash
 
-
-Enter the application directory
-
+6. Enter the Application Directory
 cd /Kubernetes-FinalLab-WeatherAPP
 
-
-Install Flask and Requests
-
+7. Install Flask and Requests
 pip install flask requests
 
-
-Run the Flask application
-
+8. Run the Flask Application
 flask run --host=0.0.0.0
 
-
-Open the application
+9. Open the Application
 
 Open your browser:
 
-http://IP:5000 
+http://IP:5000
+
+
+Replace IP with the IP address of the machine running the Docker container.
 
 Notes
 No Dockerfile is required.
